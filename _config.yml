@@ -19,8 +19,18 @@ minima:
 # Show excerpts on the home page
 show_excerpts: true
 
-# Exclude from processing
+# Jekyll skips underscore-prefixed files; Cloudflare needs _headers in the output
+include:
+  - _headers
+
+# Exclude from processing (keeps Worker/tooling files out of the public site)
 exclude:
   - Gemfile
   - Gemfile.lock
   - .DS_Store
+  - wrangler.jsonc
+  - package.json
+  - package-lock.json
+  - node_modules
+  - scripts
+  - .wrangler

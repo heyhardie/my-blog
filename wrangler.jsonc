@@ -1,0 +1,26 @@
+{
+  // Static-assets-only Worker: serves the Jekyll output in _site with no Worker code.
+  // Migrated from the Cloudflare Pages project "hardie-blog".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hardie-blog",
+  "compatibility_date": "2026-01-22",
+  "assets": {
+    "directory": "./_site",
+    // Serve 404.html (with a 404 status) for unknown URLs, as Pages did.
+    "not_found_handling": "404-page",
+    // Same as the Pages default: /about -> /about/ (about/index.html).
+    "html_handling": "auto-trailing-slash"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+
+  // CUTOVER (do not enable until the workers.dev copy has been checked).
+  // These hostnames are currently served by the Pages project, so deploying
+  // with this block takes them over from Pages in one step. Either uncomment
+  // it, or attach the domains to the Worker in the dashboard instead.
+  // "routes": [
+  //   { "pattern": "hardie.org", "custom_domain": true },
+  //   { "pattern": "www.hardie.org", "custom_domain": true },
+  //   { "pattern": "secondunitadvisory.com", "custom_domain": true }
+  // ]
+}

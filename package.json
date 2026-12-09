@@ -1,0 +1,13 @@
+{
+  "name": "my-blog",
+  "private": true,
+  "scripts": {
+    "build": "bundle exec jekyll build",
+    "dev": "npm run build && wrangler dev",
+    "deploy:dry-run": "npm run build && wrangler deploy --dry-run",
+    "deploy": "sh scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

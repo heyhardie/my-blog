@@ -1,0 +1,6 @@
+# Pages added these to every static response by default; Workers static assets
+# does not, so they are set explicitly to keep the same behaviour.
+/*
+  Access-Control-Allow-Origin: *
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
