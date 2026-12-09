@@ -12,15 +12,13 @@
     "html_handling": "auto-trailing-slash"
   },
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
 
-  // CUTOVER (do not enable until the workers.dev copy has been checked).
-  // These hostnames are currently served by the Pages project, so deploying
-  // with this block takes them over from Pages in one step. Either uncomment
-  // it, or attach the domains to the Worker in the dashboard instead.
-  // "routes": [
-  //   { "pattern": "hardie.org", "custom_domain": true },
-  //   { "pattern": "www.hardie.org", "custom_domain": true },
-  //   { "pattern": "secondunitadvisory.com", "custom_domain": true }
-  // ]
+  // Custom Domains (DNS records are managed by Cloudflare). A new hostname
+  // can only be added once any existing CNAME for it has been removed.
+  "routes": [
+    { "pattern": "www.hardie.org", "custom_domain": true },
+    { "pattern": "secondunitadvisory.com", "custom_domain": true },
+    { "pattern": "hardie.org", "custom_domain": true }
+  ]
 }
