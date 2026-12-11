@@ -3,6 +3,9 @@ layout: post
 title: "I'm Not an Engineer. I Ship AI Products Anyway."
 date: 2026-10-15
 categories: projects
+header_image: /assets/images/posts/not-an-engineer.jpg
+header_alt: "Hand-drawn product sketches and a pencil on a dark table under a warm lamp, a screen glowing in the background."
+image: /assets/images/posts/not-an-engineer-og.jpg
 ---
 
 For most of my career the deal was simple: I figured out who would buy the thing, and somebody else built it.
