@@ -1,0 +1,54 @@
+# Projects shown on /projects/, in order. Edit here or in the CMS (Pages > Projects).
+# status_kind sets the label color: live (cyan), progress (amber) or past (muted).
+# The first project with featured: true gets the wide card at the top.
+projects:
+  - title: "AI Marketing Strategist for TV & Film"
+    status: "Beta"
+    status_kind: live
+    featured: true
+    pitch: "Give it a show title, a logline or a URL, and it does a junior strategist's first week on a launch: audience profile, competitive set, marketing plan and budget, key art concepts. Then it opens a chat so you can push back on all of it."
+    built_with: "Claude · live search · image generation"
+    image: /assets/images/projects/marketing-strategist.jpg
+    image_alt: "A long table of key-art concept prints under a warm pendant lamp, a laptop glowing at the far end."
+    links:
+      - label: "Try it yourself"
+        url: "https://marketing-strategist-3.hardie.org/?ref=projects"
+      - label: "How I built it"
+        url: "/projects/2026/10/15/not-an-engineer.html"
+
+  - title: "Re-voicing Ads Without Re-booking the Announcer"
+    status: "Demo on request"
+    status_kind: progress
+    pitch: "When a dealer's rate changes, the tool takes the approved spot, swaps only the rate, and regenerates the read in the announcer's voice at the original length. Built so the talent consents, approves and gets paid, every time."
+    built_with: "Transcription · voice generation"
+    image: /assets/images/projects/ad-revoicing.jpg
+    image_alt: "An empty voiceover booth with a microphone under a warm light, a waveform glowing on a monitor behind the glass."
+    links:
+      - label: "Ask me for a demo"
+        url: "https://linkedin.com/in/hardie"
+
+  - title: "Pickford"
+    status: "Past work"
+    status_kind: past
+    pitch: "Live interactive storytelling: the audience types on their phones and the characters on screen respond in real time. I led business partnerships as it went from Cannes NEXT to BAFTA to an Emmy finalist spot in Interactive Media."
+    built_with: "Role: business partnerships"
+    image: /assets/images/projects/pickford.jpg
+    image_alt: "An empty theater at night, a single ghost light glowing on the stage."
+    links:
+      - label: "pickford.ai"
+        url: "https://pickford.ai"
+      - label: "The premiere"
+        url: "/pickford/2026/01/22/pickford-premiere.html"
+
+  - title: "This Blog"
+    status: "Live"
+    status_kind: live
+    pitch: "Where I write about what I'm building. Plain Markdown files, built with Jekyll and served from Cloudflare Workers, redesigned and art-directed with AI tools."
+    built_with: "Jekyll · Cloudflare Workers · Gemini art"
+    image: /assets/images/posts/building-this-blog.jpg
+    image_alt: "A dark desk at night with a notebook and a coffee cup under a warm lamp."
+    links:
+      - label: "View source"
+        url: "https://github.com/heyhardie/my-blog"
+      - label: "Building this blog"
+        url: "/projects/2026/01/22/building-this-blog.html"

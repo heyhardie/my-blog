@@ -33,7 +33,25 @@ collections:
           - {label: "Body", name: "body", widget: "markdown"}
       - label: "Projects"
         name: "projects"
-        file: "projects.md"
+        file: "_data/projects.yml"
         fields:
-          - {label: "Title", name: "title", widget: "hidden", default: "Projects"}
-          - {label: "Body", name: "body", widget: "markdown"}
+          - label: "Projects"
+            name: "projects"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.status}})"
+            fields:
+              - {label: "Title", name: "title", widget: "string"}
+              - {label: "Status label", name: "status", widget: "string", hint: "e.g. Live, Beta, Demo on request, Past work"}
+              - {label: "Status color", name: "status_kind", widget: "select", options: ["live", "progress", "past"], default: "live"}
+              - {label: "Featured (wide card at the top)", name: "featured", widget: "boolean", default: false, required: false}
+              - {label: "Pitch", name: "pitch", widget: "text"}
+              - {label: "Built with", name: "built_with", widget: "string", required: false}
+              - {label: "Image (16:9)", name: "image", widget: "image", required: false}
+              - {label: "Image description (alt text)", name: "image_alt", widget: "string", required: false}
+              - label: "Links"
+                name: "links"
+                widget: "list"
+                required: false
+                fields:
+                  - {label: "Label", name: "label", widget: "string"}
+                  - {label: "URL", name: "url", widget: "string"}

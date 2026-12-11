@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<section class="wrapper project-page">
+  <header class="project-header">
+    <p class="eyebrow">Projects</p>
+    <h1 class="post-title">Things I've built</h1>
+    {%- if page.intro %}<p class="hero-text">{{ page.intro }}</p>{% endif %}
+  </header>
+
+  {{ content }}
+
+  <ol class="project-grid">
+    {%- for p in site.data.projects.projects %}
+    {%- assign n = forloop.index %}
+    <li class="project-card{% if p.featured %} is-featured{% endif %}">
+      {%- if p.image %}
+      <figure class="project-image">
+        <img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | escape }}" width="1376" height="768" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">
+      </figure>
+      {%- endif %}
+      <div class="project-body">
+        <p class="project-meta">
+          <span class="project-number" aria-hidden="true">{% if n < 10 %}0{% endif %}{{ n }}</span>
+          <span class="status status-{{ p.status_kind | default: 'live' }}">{{ p.status }}</span>
+        </p>
+        <h2 class="project-title">{{ p.title }}</h2>
+        <p class="project-pitch">{{ p.pitch }}</p>
+        {%- if p.built_with %}<p class="project-built">{{ p.built_with }}</p>{% endif %}
+        {%- if p.links.size > 0 %}
+        <p class="project-links">
+          {%- for l in p.links %}
+          <a href="{{ l.url | relative_url }}"{% if l.url contains '://' %} rel="noopener"{% endif %}>{{ l.label }} →</a>
+          {%- endfor %}
+        </p>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
