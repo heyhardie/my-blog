@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<section class="hero wrapper">
+  <div class="hero-panel">
+    <div class="hero-copy">
+      {%- if page.hero_eyebrow %}<p class="eyebrow">{{ page.hero_eyebrow }}</p>{% endif %}
+      <h1 class="hero-title">{{ page.hero_title | default: site.title }}</h1>
+      <p class="hero-text">{{ page.hero_text | default: site.description }}</p>
+    </div>
+  </div>
+</section>
+
+{{ content }}
+
+{%- if site.posts.size > 0 %}
+<section class="wrapper post-index" aria-labelledby="latest-heading">
+  <div class="rule-label">
+    <h2 id="latest-heading">Latest</h2>
+  </div>
+  <ol class="post-list" reversed>
+    {%- assign total = site.posts.size -%}
+    {%- for post in site.posts -%}
+    {%- assign n = total | minus: forloop.index0 %}
+    <li class="post-item">
+      <span class="post-number" aria-hidden="true">{% if n < 10 %}0{% endif %}{{ n }}</span>
+      <div class="post-summary">
+        <p class="post-meta">
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" | upcase }}</time>
+          {%- if post.categories.size > 0 %} · <span class="category">{{ post.categories | first | upcase }}</span>{% endif %}
+        </p>
+        <h3 class="post-link-title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
+        {%- if site.show_excerpts %}
+        <p class="post-excerpt">{{ post.excerpt | strip_html | strip | truncatewords: 40 }}</p>
+        {%- endif %}
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+{%- endif %}

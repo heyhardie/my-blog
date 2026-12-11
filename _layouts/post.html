@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<article class="post reading wrapper" itemscope itemtype="http://schema.org/BlogPosting">
+  <header class="post-header">
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%B %-d, %Y" | upcase }}</time>
+      {%- if page.categories.size > 0 %} · <span class="category">{{ page.categories | first | upcase }}</span>{% endif %}
+    </p>
+    <h1 class="post-title" itemprop="name headline">{{ page.title | escape }}</h1>
+  </header>
+  {%- if page.header_image %}
+  <figure class="post-hero">
+    <img src="{{ page.header_image | relative_url }}" alt="{{ page.header_alt | escape }}" width="1376" height="768" fetchpriority="high">
+  </figure>
+  {%- endif %}
+  <div class="post-content" itemprop="articleBody">
+    {{ content }}
+  </div>
+  <p class="post-back"><a href="{{ "/" | relative_url }}">← All writing</a></p>
+</article>

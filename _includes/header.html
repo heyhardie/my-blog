@@ -1,0 +1,14 @@
+<header class="site-header wrapper">
+  <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+  <nav class="site-nav" aria-label="Main">
+    {%- assign nav = "Writing:/,Projects:/projects/,About:/about/" | split: "," -%}
+    {%- for item in nav -%}
+      {%- assign parts = item | split: ":" -%}
+      {%- assign url = parts[1] -%}
+      {%- assign current = false -%}
+      {%- if page.url == url -%}{%- assign current = true -%}{%- endif -%}
+      {%- if url == "/" and page.layout == "post" -%}{%- assign current = true -%}{%- endif -%}
+      <a class="nav-link" href="{{ url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ parts[0] }}</a>
+    {%- endfor -%}
+  </nav>
+</header>

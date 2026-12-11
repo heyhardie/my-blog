@@ -4,7 +4,7 @@ email: # your-email@example.com
 description: >-
   Writing about projects I'm building and things I'm learning along the way.
 baseurl: ""
-url: ""
+url: "https://hardie.org"
 linkedin_username: hardie
 
 # Build settings
@@ -18,6 +18,19 @@ minima:
 
 # Show excerpts on the home page
 show_excerpts: true
+
+# Posts use the post layout even if the CMS leaves it out of the front matter
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  # Default link-preview image; a post's own `image` overrides it
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/og-default.jpg
 
 # Jekyll skips underscore-prefixed files; Cloudflare needs _headers in the output
 include:

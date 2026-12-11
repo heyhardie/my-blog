@@ -5,3 +5,6 @@ _site
 vendor
 node_modules
 .wrangler
+
+# Full-size generated art originals (web versions live in assets/images)
+_art
