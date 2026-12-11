@@ -13,6 +13,9 @@
   },
   "workers_dev": true,
   "preview_urls": true,
+  // Required by `wrangler preview`, which Workers Builds runs for non-main
+  // branches. Empty: previews reuse the top-level assets and settings.
+  "previews": {},
 
   // Custom Domains (DNS records are managed by Cloudflare). A new hostname
   // can only be added once any existing CNAME for it has been removed.
